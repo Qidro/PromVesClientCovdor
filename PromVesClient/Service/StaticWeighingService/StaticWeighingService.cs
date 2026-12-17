@@ -33,7 +33,7 @@ namespace PromVesClient.Service.StaticWeighingService
         }
         //метод отвечающий за сохранение данных взвешивания WeighingDto dto
         //public async Task<ServiceResult> saveWeighingAsync(decimal Platform1Left, decimal Platform1Right, decimal Platform2Left, decimal Platform2Right, string VagonNumber, decimal TareWeight, decimal GrossWeight)
-        public async Task<ServiceResult> saveWeighingAsync(WeighingDto dtoWeighing)
+        public async Task<ServiceResult>    saveWeighingAsync(WeighingDto dtoWeighing)
         {
             //Запись сторон платформы
             decimal L1 = dtoWeighing.Platform1Left;
@@ -105,7 +105,7 @@ namespace PromVesClient.Service.StaticWeighingService
                         dtoWeighing.TareWeight = query.TareWeight;
                         NetWeight = dtoWeighing.GrossWeight - query.TareWeight;
                     }
-                }
+                }   
                 //вычисление грузоподьемности
                 LoadDeviation = dtoWeighing.LoadCapacity - NetWeight;
 
